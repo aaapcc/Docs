@@ -78,13 +78,13 @@
     <article class="layout article">
         <header class="article-header">
           <!-- 面包屑导航 -->
-          <nav class="breadcrumb-nav" aria-label="面包屑导航">
+          <div class="breadcrumb-nav" aria-label="面包屑导航">
           {{#breadcrumbs}}
               {{#url}}
                 <a href="{{url}}">{{name}}</a>
               {{/url}}
           {{/breadcrumbs}}
-          </nav>
+          </div>
           <h1>{{ &articleSingle.title }}</h1>
           <div class="article-meta">
             <span>{{ &articleSingle.createDate10 }}</span>
