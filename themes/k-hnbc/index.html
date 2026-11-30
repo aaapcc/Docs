@@ -29,12 +29,12 @@
               <!-- 判断有没有子类 -->
               {{ #children }}
               <li class="has-sub">
-                <!-- 父类不可点击，或者点击跳转父类 -->
-                <a href="/category/{{ name }}">{{ name }}</a>
+                <!-- 👇 这里的名字明确读取 parentName -->
+                <a href="/category/{{ parentName }}">{{ parentName }}</a>
                 <ul class="sub-menu">
                   {{ #children }}
-                  <!-- 子类跳转全路径（技术类/CSS） -->
-                  <li><a href="/category/{{ fullName }}">{{ name }}</a></li>
+                  <!-- 👇 这里的名字明确读取 childName -->
+                  <li><a href="/category/{{ fullName }}">{{ childName }}</a></li>
                   {{ /children }}
                 </ul>
               </li>
@@ -42,7 +42,8 @@
               <!-- 没有子类的情况 -->
               {{ ^children }}
               <li>
-                <a href="/category/{{ name }}">{{ name }}</a>
+                <!-- 👇 这里的名字明确读取 parentName -->
+                <a href="/category/{{ parentName }}">{{ parentName }}</a>
               </li>
               {{ /children }}
             {{ /widgetCategoryTree }}
