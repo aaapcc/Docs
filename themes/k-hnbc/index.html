@@ -75,14 +75,22 @@
           <!-- 面包屑导航 -->
           {{ #breadcrumbs.0 }}
           <div class="breadcrumb-nav" aria-label="面包屑导航">
-            <!-- 首页：永远存在 -->
+            <!-- 第一项：首页 -->
             <a href="{{ url }}">{{ name }}</a>
-            <!-- 判断有没有第二项（如果有分类或文章标题），有就显示箭头和文字 -->
+            <!-- 第二项：如果存在，显示分隔符和名称 -->
             {{ #breadcrumbs.1 }}
-              <span class="breadcrumb-sep">›</span>
-              <span class="breadcrumb-current">{{ name }}</span>
+              <!-- 如果还有第三项，第二项就是带链接的；如果没有第三项，第二项就是当前页（不带链接） -->
+              {{ #breadcrumbs.2 }}
+                <a href="{{ url }}">{{ name }}</a>
+              {{ /breadcrumbs.2 }}
+              {{ ^breadcrumbs.2 }}
+                <span class="breadcrumb-current">{{ name }}</span>
+              {{ /breadcrumbs.2 }}
             {{ /breadcrumbs.1 }}
-            <!-- 如果以后有三级，可以继续加 breadcrumbs.2 -->
+            <!-- 第三项：如果存在（比如 CSS），显示分隔符和名称 -->
+            {{ #breadcrumbs.2 }}
+              <span class="breadcrumb-current">{{ name }}</span>
+            {{ /breadcrumbs.2 }}
           </div>
           {{ /breadcrumbs.0 }}
         </header>
