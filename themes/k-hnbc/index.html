@@ -68,16 +68,26 @@
           {{ /breadcrumbs }}
         </header>
         <div class="mian-body">
-          {{ #isCategory }}
+          {{ #pageHeaderType }}
           <div class="page-header-wrap">
             <div class="page-header-wrap-icon">
-              <i class="iconfont icon-fenlei"></i>
+              {{ #isCategory }}
+                <i class="iconfont icon-fenlei"></i>
+              {{ /isCategory }}
+              {{ #isTags }}
+                <i class="iconfont icon-biaoqian"></i>
+              {{ /isTags }}
             </div>
             <div class="page-header-wrap-body">
-              <h1 class="listpage">Category : {{ categoryName }}</h1>
+              {{ #isCategory }}
+                <h1 class="listpage">Category : {{ categoryName }}</h1>
+              {{ /isCategory }}
+              {{ #isTags }}
+                <h1 class="listpage">Tag : {{ tagsName }}</h1>
+              {{ /isTags }}
             </div>
           </div>
-          {{ /isCategory }}
+          {{ /pageHeaderType }}
           <!-- List -->
           <div class="list-grid">
             {{ #articleList }}
@@ -103,6 +113,19 @@
               </a>
             </article>
             {{ /articleList }}
+
+            {{ ^articleList }}
+            <div class="search-empty-state">
+              <h3 class="empty-title">未找到相关文章</h3>
+              <p class="empty-desc">
+                抱歉，没找到 
+                {{ #isCategory }}"<strong>{{ categoryName }}</strong>" 分类{{ /isCategory }}
+                {{ #isTags }}"<strong>{{ tagsName }}</strong>" 标签{{ /isTags }}
+                相关的文章。
+              </p>
+              <a href="/" class="empty-btn">返回首页</a>
+            </div>
+          {{ /articleList }}
           </div>
 
           <!-- 放在列表 <div class="list-grid"> 的下面 -->
