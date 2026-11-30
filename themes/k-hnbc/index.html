@@ -72,17 +72,18 @@
     <article class="layout article">
         <header class="article-header">
           <!-- 面包屑导航 -->
-          {{ #breadcrumbs }}
+          {{ #breadcrumbs.0 }}
           <div class="breadcrumb-nav" aria-label="面包屑导航">
-            {{#url}}
-              <a href="{{url}}">{{name}}</a>
+            <!-- 首页：永远存在 -->
+            <a href="{{ url }}">{{ name }}</a>
+            <!-- 判断有没有第二项（如果有分类或文章标题），有就显示箭头和文字 -->
+            {{ #breadcrumbs.1 }}
               <span class="breadcrumb-sep">›</span>
-            {{/url}}
-            {{^url}}
-              <span class="breadcrumb-current">{{name}}</span>
-            {{/url}}
+              <span class="breadcrumb-current">{{ name }}</span>
+            {{ /breadcrumbs.1 }}
+            <!-- 如果以后有三级，可以继续加 breadcrumbs.2 -->
           </div>
-          {{ /breadcrumbs }}
+          {{ /breadcrumbs.0 }}
         </header>
         <div class="mian-body">
           {{ #pageHeaderType }}
