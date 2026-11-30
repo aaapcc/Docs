@@ -26,25 +26,18 @@
           <ul class="nav-main" id="navMain">
             <li><a href="/">首页</a></li>
             {{ #widgetCategoryTree }}
-              <!-- 判断有没有子类 -->
               {{ #children }}
               <li class="has-sub">
-                <!-- 👇 这里的名字明确读取 parentName -->
                 <a href="/category/{{ parentName }}">{{ parentName }}</a>
                 <ul class="sub-menu">
                   {{ #children }}
-                  <!-- 👇 这里的名字明确读取 childName -->
                   <li><a href="/category/{{ fullName }}">{{ childName }}</a></li>
                   {{ /children }}
                 </ul>
               </li>
               {{ /children }}
-              <!-- 没有子类的情况 -->
               {{ ^children }}
-              <li>
-                <!-- 👇 这里的名字明确读取 parentName -->
-                <a href="/category/{{ parentName }}">{{ parentName }}</a>
-              </li>
+              <li><a href="/category/{{ parentName }}">{{ parentName }}</a></li>
               {{ /children }}
             {{ /widgetCategoryTree }}
           </ul>
@@ -196,9 +189,23 @@
     <div class="side-menu-body">
       <ul class="mobile-menu-inner">
         <li><a href="/">首页</a></li>
-        {{ #widgetCategoryList }}
-        <li><a href="/category/{{&.}}">{{&.}}</a></li>
-        {{ /widgetCategoryList }}
+        {{ #widgetCategoryTree }}
+          {{ #children }}
+          <li class="has-sub">
+            <a href="/category/{{ parentName }}">{{ parentName }}</a>
+            <ul class="sub-menu">
+              {{ #children }}
+              <li><a href="/category/{{ fullName }}">{{ childName }}</a></li>
+              {{ /children }}
+            </ul>
+          </li>
+          {{ /children }}
+          {{ ^children }}
+          <li>
+            <a href="/category/{{ parentName }}">{{ parentName }}</a>
+          </li>
+          {{ /children }}
+        {{ /widgetCategoryTree }}
       </ul>
     </div>
   </div>
