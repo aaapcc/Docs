@@ -31,9 +31,27 @@
         <nav class="header-nav" id="headerNav">
           <ul class="nav-main" id="navMain">
             <li><a href="/">首页</a></li>
-            {{ #widgetCategoryList }}
-            <li><a href="/category/{{&.}}">{{&.}}</a></li>
-            {{ /widgetCategoryList }}
+            {{ #widgetCategoryTree }}
+              <!-- 判断有没有子类 -->
+              {{ #children }}
+              <li class="has-sub">
+                <!-- 父类不可点击，或者点击跳转父类 -->
+                <a href="/category/{{ name }}">{{ name }}</a>
+                <ul class="sub-menu">
+                  {{ #children }}
+                  <!-- 子类跳转全路径（技术类/CSS） -->
+                  <li><a href="/category/{{ fullName }}">{{ name }}</a></li>
+                  {{ /children }}
+                </ul>
+              </li>
+              {{ /children }}
+              <!-- 没有子类的情况 -->
+              {{ ^children }}
+              <li>
+                <a href="/category/{{ name }}">{{ name }}</a>
+              </li>
+              {{ /children }}
+            {{ /widgetCategoryTree }}
           </ul>
           <div class="nav-more" id="navMore">
             <button class="nav-more-btn">
