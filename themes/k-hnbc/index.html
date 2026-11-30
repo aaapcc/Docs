@@ -56,14 +56,13 @@
           <!-- 面包屑导航 -->
           {{ #breadcrumbs }}
           <nav class="breadcrumb-nav" aria-label="面包屑导航">
-            {{#breadcrumbs}}
-              {{#url}}
-                <a href="{{url}}">{{name}}</a>
-              {{/url}}
-              {{^url}}
-                <span class="breadcrumb-current">{{name}}</span>
-              {{/url}}
-            {{/breadcrumbs}}
+            {{#url}}
+              <a href="{{url}}">{{name}}</a>
+              <span class="breadcrumb-sep">›</span>
+            {{/url}}
+            {{^url}}
+              <span class="breadcrumb-current">{{name}}</span>
+            {{/url}}
           </nav>
           {{ /breadcrumbs }}
         </header>
