@@ -569,39 +569,83 @@ document.addEventListener("DOMContentLoaded", () => {
 
   // --- 11. 顶部导航 & 侧边栏：当前栏目高亮 (双端版) ---
   const currentPath = window.location.pathname;
-  const pathSegments = currentPath.split('/').filter(p => p);
-  let currentCategory = null;
-  let isHomePage = false;
+  // 用 URL 解码后的路径段，避免中文/斜杠分类名匹配失败
+  let pathSegments = currentPath.split('/').filter(p => p).map(decodeURIComponent);
 
-  // 1. 判断是否是首页 (URL 是 / 或 /page/数字)
-  if (pathSegments.length === 0 || (pathSegments[0] === 'page' && pathSegments.length === 2)) {
+  let isHomePage = false;
+  // 当前应高亮的“分类完整路径”，如 "技术类/CSS"；首页为 null
+  let currentCategoryPath = null;
+
+  // 1. 首页判断：/ 或 /page/N
+  if (pathSegments.length === 0 ||
+      (pathSegments[0] === 'page' && pathSegments.length === 2)) {
     isHomePage = true;
   }
 
-  // 2. 获取当前分类名
-  if (pathSegments[0] === 'category' && pathSegments[1]) {
-    currentCategory = decodeURIComponent(pathSegments[1]);
-  } else if (pathSegments[0] === 'article') {
-    const breadcrumbLinks = document.querySelectorAll('.breadcrumb-nav a');
-    if (breadcrumbLinks.length >= 2) {
-      currentCategory = breadcrumbLinks[1].innerText.trim();
+  // 2. 分类页：把 category 之后的全部段拼成完整路径（支持多级）
+  if (pathSegments[0] === 'category' && pathSegments.length >= 2) {
+    let catSegs = pathSegments.slice(1);
+    const pageIdx = catSegs.indexOf('page');
+    if (pageIdx !== -1) catSegs = catSegs.slice(0, pageIdx);
+    currentCategoryPath = catSegs.join('/');
+  }
+  // 文章页：从面包屑第 2 个链接取完整分类路径
+  else if (pathSegments[0] === 'article') {
+    const bcLinks = document.querySelectorAll('.breadcrumb-nav a');
+    if (bcLinks.length >= 2) {
+      const href = bcLinks[1].getAttribute('href') || '';
+      const m = href.match(/^\/category\/(.+)$/);
+      if (m) currentCategoryPath = decodeURIComponent(m[1]);
     }
   }
 
-  // 3. 遍历 PC 端和移动端的所有菜单链接，进行高亮
-  document.querySelectorAll('.nav-main > li, .mobile-menu-inner > li').forEach(li => {
-    const a = li.querySelector('a');
-    if (!a) return;
-    const linkName = a.innerText.trim();
-    const linkHref = a.getAttribute('href') || "";
+  // 归一化 href 为“分类完整路径”，便于比较
+  const hrefToCategoryPath = (href) => {
+    if (!href) return null;
+    href = href.split('#')[0].split('?')[0];
+    const m = href.match(/^\/category\/(.+?)\/?$/);
+    if (!m) return null;
+    return decodeURIComponent(m[1]);
+  };
 
-    // 如果是首页，且菜单名字是"首页"（或者链接是 /）
-    if (isHomePage && (linkName === "首页" || linkHref === "/")) {
-      li.classList.add('active');
+  // 3. 遍历 PC 端和移动端的所有菜单项（含子级 li）
+  document.querySelectorAll('.nav-main li, .mobile-menu-inner li').forEach(li => {
+    const a = li.querySelector(':scope > a');
+    if (!a) return;
+
+    const linkHref = a.getAttribute('href') || '';
+    const linkName = a.innerText.trim();
+
+    let matched = false;
+
+    if (isHomePage && (linkName === '首页' || linkHref === '/')) {
+      matched = true;
+    } else if (currentCategoryPath) {
+      const linkCatPath = hrefToCategoryPath(linkHref);
+      if (linkCatPath) {
+        if (linkCatPath === currentCategoryPath) {
+          // 精确命中（子分类 CSS 命中）
+          matched = true;
+        } else if (currentCategoryPath.startsWith(linkCatPath + '/')) {
+          // 当前是子分类，父级分类也高亮（两者都高亮）
+          matched = true;
+        }
+      } else if (linkName === currentCategoryPath) {
+        // 兜底：按名字比
+        matched = true;
+      }
     }
-    // 如果是分类页，且菜单名字等于分类名
-    else if (currentCategory && linkName === currentCategory) {
+
+    if (matched) {
       li.classList.add('active');
+      // 子级命中时，给父级顶层 li 也加上 active
+      let p = li.parentElement;
+      while (p && p !== document.body) {
+        if (p.matches('.nav-main > li, .mobile-menu-inner > li')) {
+          p.classList.add('active');
+        }
+        p = p.parentElement;
+      }
     }
   });
 
