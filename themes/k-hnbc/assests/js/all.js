@@ -649,6 +649,20 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   });
 
+  // 11.1 移动端：子分类命中后，自动展开父级菜单
+  const activeMobileSub = document.querySelector('.mobile-menu-inner .sub-menu li.active');
+  if (activeMobileSub) {
+    const parentLi = activeMobileSub.closest('.mobile-menu-inner > li');
+    if (parentLi) {
+      const parentBtn = parentLi.querySelector('.mobile-sub-btn');
+      const parentSubMenu = parentLi.querySelector(':scope > .sub-menu');
+      if (parentBtn) parentBtn.classList.add('open');
+      if (parentSubMenu) parentSubMenu.classList.add('show');
+    }
+  }
+
+
+
 
   // ==========================================
   // 13. 分页按钮 disabled 状态控制 (纯 JS 自动挡)
