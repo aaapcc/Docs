@@ -16,50 +16,36 @@
   <script src="https://gh.static.aaqq.site/cfblog/themes/k-hnbc/js/all.js?v=0.0.1" defer></script>
   <script src="https://gh.static.aaqq.site/cfblog/themes/k-hnbc/js/page.js?v=0.0.1" defer></script>
   <script>window.$ = jQuery;</script>
-    <script>
-      $(document).ready(function() {
-        // 为搜索结果中的关键词添加高亮
-        if (window.location.pathname === '/search' || window.location.pathname === '/search/') {
-          const urlParams = new URLSearchParams(window.location.search);
-          const keyword = urlParams.get('q');
+  <script>
+    $(document).ready(function() {
+      // 为搜索结果中的关键词添加高亮
+      if (window.location.pathname === '/search' || window.location.pathname === '/search/') {
+        const urlParams = new URLSearchParams(window.location.search);
+        const keyword = urlParams.get('q');
+        
+        if (keyword) {
+          const regex = new RegExp('(' + keyword.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + ')', 'gi');
           
-          if (keyword) {
-            const regex = new RegExp('(' + keyword.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + ')', 'gi');
+          // 1. 标题高亮（直接对 .list-title .h-2x 的纯文本进行替换）
+          $('.list-title .h-2x').each(function() {
+            let text = $(this).text(); // 拿到纯文本，忽略原有的 HTML
+            let newHtml = text.replace(regex, '<span class="search-highlight">$1</span>');
+            $(this).html(newHtml); // 重新塞回去
+          });
+          
+          // 2. 摘要高亮兜底
+          $('.list-desc').each(function() {
+            if ($(this).find('.search-highlight, mark').length > 0) return; 
             
-            // 修复1：标题高亮（针对 .list-title 里的 .h-2x）
-            $('.list-title .h-2x').each(function() {
-              let originalHtml = $(this).html();
-              // 我们只替换文本，不破坏原有的 HTML 标签（比如置顶标志 <topflag>）
-              // 简单粗暴的做法：如果是纯文本，直接替换。
-              // 如果包含 HTML（比如 <topflag>），用正则匹配文本节点。
-              let newHtml = originalHtml.replace(/(<[^>]+>)|([^<]+)/g, function(match, tag, text) {
-                if (text) {
-                  return text.replace(regex, '<span class="search-highlight">$1</span>');
-                }
-                return match;
-              });
-              $(this).html(newHtml);
-            });
-            
-            // 修复2：摘要高亮（如果你后台没有生成 mark，这里作为兜底）
-            $('.list-desc').each(function() {
-              // 避免重复高亮已有的 mark 标签
-              if ($(this).find('.search-highlight, mark').length > 0) return;
-              
-              let originalHtml = $(this).html();
-              let newHtml = originalHtml.replace(/(<[^>]+>)|([^<]+)/g, function(match, tag, text) {
-                if (text) {
-                  return text.replace(regex, '<span class="search-highlight">$1</span>');
-                }
-                return match;
-              });
-              $(this).html(newHtml);
-            });
-          }
+            let text = $(this).text();
+            let newHtml = text.replace(regex, '<span class="search-highlight">$1</span>');
+            $(this).html(newHtml);
+          });
         }
-      });
-    </script>
-    {{ &OPT.codeBeforHead }}
+      }
+    });
+  </script>
+  {{ &OPT.codeBeforHead }}
 </head>
 <body>
   <header class="site-header">
