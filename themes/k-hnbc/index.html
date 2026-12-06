@@ -119,10 +119,8 @@
             <div class="search-empty-state">
               <h3 class="empty-title">未找到相关文章</h3>
               <p class="empty-desc">
-                抱歉，没找到 
-                {{ #isCategory }}"<strong>{{ categoryName }}</strong>" 分类{{ /isCategory }}
-                {{ #isTags }}"<strong>{{ tagsName }}</strong>" 标签{{ /isTags }}
-                相关的文章。
+                {{ #isCategory }}抱歉，没有找到 "<strong>{{ categoryName }}</strong>" 下的相关文章。{{ /isCategory }}
+                {{ #isTags }}抱歉，没有找到与 "<strong>{{ tagsName }}</strong>" 标签相关的文章。{{ /isTags }}
               </p>
               <a href="/" class="empty-btn">返回首页</a>
             </div>
