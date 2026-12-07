@@ -26,20 +26,17 @@
         if (keyword) {
           const regex = new RegExp('(' + keyword.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + ')', 'gi');
           
-          // 1. 标题高亮（直接对 .list-title .h-2x 的纯文本进行替换）
+          // 【修复点】选择器改成 .list-title .h-2x
           $('.list-title .h-2x').each(function() {
-            let text = $(this).text(); // 拿到纯文本，忽略原有的 HTML
-            let newHtml = text.replace(regex, '<span class="search-highlight">$1</span>');
-            $(this).html(newHtml); // 重新塞回去
+            let text = $(this).text();
+            $(this).html(text.replace(regex, '<span class="search-highlight">$1</span>'));
           });
           
-          // 2. 摘要高亮兜底
-          $('.list-desc').each(function() {
-            if ($(this).find('.search-highlight, mark').length > 0) return; 
-            
+          // 摘要兜底（针对老模板可能有，新模板没有的情况）
+          $('.result-excerpt, .h-2x:not(.list-title .h-2x)').each(function() {
+            if ($(this).find('mark.search-highlight, span.search-highlight').length > 0) return;
             let text = $(this).text();
-            let newHtml = text.replace(regex, '<span class="search-highlight">$1</span>');
-            $(this).html(newHtml);
+            $(this).html(text.replace(regex, '<span class="search-highlight">$1</span>'));
           });
         }
       }
