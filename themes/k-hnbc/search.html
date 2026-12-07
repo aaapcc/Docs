@@ -15,30 +15,18 @@
   <link rel="stylesheet" href="https://gh.static.aaqq.site/cfblog/themes/k-hnbc/css/style.css?v=0.0.1">
   <script src="https://gh.static.aaqq.site/cfblog/themes/k-hnbc/js/all.js?v=0.0.1" defer></script>
   <script src="https://gh.static.aaqq.site/cfblog/themes/k-hnbc/js/page.js?v=0.0.1" defer></script>
-  <script>window.$ = jQuery;</script>
   <script>
-    $(document).ready(function() {
-      // 为搜索结果中的关键词添加高亮
-      if (window.location.pathname === '/search' || window.location.pathname === '/search/') {
-        const urlParams = new URLSearchParams(window.location.search);
-        const keyword = urlParams.get('q');
-        
-        if (keyword) {
+    document.addEventListener("DOMContentLoaded", function() {
+      const urlParams = new URLSearchParams(window.location.search);
+      const keyword = urlParams.get('q');
+      if (keyword && window.location.pathname.indexOf('/search') !== -1) {
+        const titleSpans = document.querySelectorAll('.list-title .h-2x');
+        titleSpans.forEach(span => {
+          let text = span.textContent || span.innerText;
           const regex = new RegExp('(' + keyword.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + ')', 'gi');
-          
-          // 【修复点】选择器改成 .list-title .h-2x
-          $('.list-title .h-2x').each(function() {
-            let text = $(this).text();
-            $(this).html(text.replace(regex, '<span class="search-highlight">$1</span>'));
-          });
-          
-          // 摘要兜底（针对老模板可能有，新模板没有的情况）
-          $('.result-excerpt, .h-2x:not(.list-title .h-2x)').each(function() {
-            if ($(this).find('mark.search-highlight, span.search-highlight').length > 0) return;
-            let text = $(this).text();
-            $(this).html(text.replace(regex, '<span class="search-highlight">$1</span>'));
-          });
-        }
+          let newHtml = text.replace(regex, '<mark class="search-highlight">$1</mark>');
+          span.innerHTML = newHtml;
+        });
       }
     });
   </script>
