@@ -64,10 +64,12 @@
   </header>
   <main>
     <article class="layout article">
+        {{ #breadcrumbHtml }}
         <header class="article-header">
           <!-- 面包屑导航 -->
           {{{ breadcrumbHtml }}}
         </header>
+        {{ /breadcrumbHtml }}
         <div class="mian-body">
           {{ #pageHeaderType }}
           <div class="page-header-wrap">
