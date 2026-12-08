@@ -84,11 +84,14 @@
             <div class="page-header-wrap-body">
               {{ #isCategory }}
                 <h1 class="listpage">Category : {{ categoryName }}</h1>
+                <div class="page-header-wrap-tips">共 <strong>{{ total }}</strong> 篇文章</div>
               {{ /isCategory }}
               {{ #isTags }}
                 <h1 class="listpage">Tag : {{ tagsName }}</h1>
+                <div class="page-header-wrap-tips">共找到 <strong>{{ total }}</strong> 篇文章</div>
               {{ /isTags }}
             </div>
+
           </div>
           {{ /pageHeaderType }}
           <!-- List -->
