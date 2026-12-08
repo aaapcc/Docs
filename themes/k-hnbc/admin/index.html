@@ -966,15 +966,15 @@
             if (articles && articles.length) {
                 $.each(articles, function(i, article) {
                     tbody.append('<tr>' +
-                        '<td>' + article.id + '</td>' +
-                        '<td><a href="/admin/edit/' + article.id + '/">' + article.title + '</a></td>' +
+                        '<td>' + parseInt(article.id) + '</td>' +
+                        '<td><a href="/admin/edit/' + parseInt(article.id) + '/">' + article.title + '</a></td>' +
                         '<td>' + (article.category ? article.category.join(', ') : '-') + '</td>' +
                         '<td>' + (article.tags ? article.tags.join(', ') : '-') + '</td>' +
                         '<td>' + (article.views || 0) + '</td>' +
                         '<td>' + (article.createDate ? article.createDate.replace('T', ' ') : '-') + '</td>' +
                         '<td>' +
-                            '<a href="/admin/edit/' + article.id + '/" class="btn btn-default btn-sm" style="margin-right:5px;"><i class="fa fa-edit"></i></a>' +
-                            '<button class="btn btn-danger btn-sm" onclick="deleteArticle(\'' + article.id + '\')"><i class="fa fa-trash"></i></button>' +
+                            '<a href="/admin/edit/' + parseInt(article.id) + '/" class="btn btn-default btn-sm" style="margin-right:5px;"><i class="fa fa-edit"></i></a>' +
+                            '<button class="btn btn-danger btn-sm" onclick="deleteArticle(\'' + parseInt(article.id) + '\')"><i class="fa fa-trash"></i></button>' +
                         '</td>' +
                     '</tr>');
                 });
@@ -1012,8 +1012,8 @@
                 var recent = allArticles.slice(0, 8);
                 $.each(recent, function(i, article) {
                     tbody.append('<tr>' +
-                        '<td>' + article.id + '</td>' +
-                        '<td><a href="/admin/edit/' + article.id + '/">' + article.title + '</a></td>' +
+                        '<td>' + parseInt(article.id) + '</td>' +
+                        '<td><a href="/admin/edit/' + parseInt(article.id) + '/">' + article.title + '</a></td>' +
                         '<td>' + (article.category ? article.category.join(', ') : '-') + '</td>' +
                         '<td>' + (article.views || 0) + '</td>' +
                         '<td>' + (article.createDate ? article.createDate.replace('T', ' ') : '-') + '</td>' +
@@ -1040,15 +1040,15 @@
             if (moreArticles && moreArticles.length) {
                 $.each(moreArticles, function(i, article) {
                     $('#articleList tbody').append('<tr>' +
-                        '<td>' + article.id + '</td>' +
-                        '<td><a href="/admin/edit/' + article.id + '/">' + article.title + '</a></td>' +
+                        '<td>' + parseInt(article.id) + '</td>' +
+                        '<td><a href="/admin/edit/' + parseInt(article.id) + '/">' + article.title + '</a></td>' +
                         '<td>' + (article.category ? article.category.join(', ') : '-') + '</td>' +
                         '<td>' + (article.tags ? article.tags.join(', ') : '-') + '</td>' +
                         '<td>' + (article.views || 0) + '</td>' +
                         '<td>' + (article.createDate ? article.createDate.replace('T', ' ') : '-') + '</td>' +
                         '<td>' +
-                            '<a href="/admin/edit/' + article.id + '/" class="btn btn-default btn-sm" style="margin-right:5px;"><i class="fa fa-edit"></i></a>' +
-                            '<button class="btn btn-danger btn-sm" onclick="deleteArticle(\'' + article.id + '\')"><i class="fa fa-trash"></i></button>' +
+                            '<a href="/admin/edit/' + parseInt(article.id) + '/" class="btn btn-default btn-sm" style="margin-right:5px;"><i class="fa fa-edit"></i></a>' +
+                            '<button class="btn btn-danger btn-sm" onclick="deleteArticle(\'' + parseInt(article.id) + '\')"><i class="fa fa-trash"></i></button>' +
                         '</td>' +
                     '</tr>');
                 });
