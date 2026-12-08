@@ -186,7 +186,7 @@
             <form id="commentForm" class="comment-form" onsubmit="return submitComment(event)">
               <input type="hidden" id="parentId" value="0">
               <div class="comment-avatar flex-avatar">
-                <img src="https://api.dicebear.com/10.x/voxel-art/svg?seed={{ &OPT.siteName }}" alt="头像">
+                <img src="https://api.dicebear.com/10.x/voxel-art/svg?seed={{ &OPT.siteName }}" alt="头像" loading="lazy">
               </div>
               <div class="comment-body">
                 <div class="comment-input mb-2">
@@ -712,7 +712,7 @@
         <li id="comment-${comment.id}" class="comment">
           <article id="div-comment-${comment.id}" class="comment-body">
             <div class="comment-avatar flex-avatar disabled">
-              <img class="avatar" src="https://api.dicebear.com/10.x/voxel-art/svg?seed=${comment.author}" alt="${comment.author}">
+              <img class="avatar" src="https://api.dicebear.com/10.x/voxel-art/svg?seed=${comment.author}" alt="${comment.author}" loading="lazy">
             </div>
             <div class="comment-content">
               <div class="comment-chat">
