@@ -17,6 +17,7 @@
   <link rel="stylesheet" href="https://gh.lib.aaqq.site/highlight.js/11.9.0/styles/atom-one.css">
   <link rel="stylesheet" href="https://gh.lib.aaqq.site/photoswipe/5.4.4/photoswipe.min.css" />
   <link rel="stylesheet" href="https://gh.static.aaqq.site/cfblog/themes/k-hnbc/css/style.css?v=0.0.1">
+  <script async src="https://events.vercount.one/js"></script>
   <script src="https://gh.lib.aaqq.site/highlight.js/11.9.0/highlight.min.js" defer></script>
   <script src="https://gh.static.aaqq.site/cfblog/themes/k-hnbc/js/all.js?v=0.0.1" defer></script>
 </head>
@@ -76,7 +77,8 @@
           <h1>{{ &articleSingle.title }}</h1>
           <div class="article-meta">
             <span>{{ &articleSingle.createDate10 }}</span>
-            <span>{{ &articleSingle.views }}次阅读</span>
+            <!-- <span>{{ &articleSingle.views }}次阅读</span> -->
+            <span id="busuanzi_container_page_pv" style="display:none;"><span id="busuanzi_value_page_pv"></span>次阅读</span>
             <span><span class="comments-count">0</span>条评论</span>
           </div>
         </header>
@@ -813,6 +815,29 @@
       loadComments(articleId);
     }
   });
+</script>
+
+<!-- 初始值 + Vercount 显示脚本 -->
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+  var initialOffset = {{ &articleSingle.baseViews }} || 0;
+
+  var targetElement = document.getElementById('busuanzi_value_page_pv');
+  if (!targetElement) return;
+
+  var observer = new MutationObserver(function(mutationsList) {
+      for (var mutation of mutationsList) {
+          if (mutation.type === 'childList') {
+              observer.disconnect();
+              var realValue = parseInt(mutation.target.innerHTML) || 0;
+              mutation.target.innerHTML = realValue + initialOffset;
+              break;
+          }
+      }
+  });
+
+  observer.observe(targetElement, { childList: true });
+});
 </script>
 
 </body>
