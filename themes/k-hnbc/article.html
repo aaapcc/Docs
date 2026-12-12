@@ -178,46 +178,7 @@
     <!-- 评论区 -->
     <div class="comments" id="comments">
       <div class="comments-body">
-        <!-- 评论头部 -->
-        <section class="comments-header">
-          <h2 class="d-flex align-items-center">评论 (<span class="comments-count">0</span>)</h2>
-        </section>
-        <section class="comments-card-body">
-          <!-- 评论表单 -->
-          <div id="respond" class="comment-respond">
-            <form id="commentForm" class="comment-form" onsubmit="return submitComment(event)">
-              <input type="hidden" id="parentId" value="0">
-              <div class="comment-avatar flex-avatar">
-                <img src="https://api.dicebear.com/10.x/voxel-art/svg?seed={{ &OPT.siteName }}" alt="头像" loading="lazy">
-              </div>
-              <div class="comment-body">
-                <div class="comment-input mb-2">
-                  <div class="mb-2">
-                    <input class="form-control" id="author" placeholder="昵称" name="author" type="text" value="" required="required" />
-                  </div>
-                  <div>
-                    <input id="email" class="form-control" name="mail" placeholder="邮箱（用于回复通知）" type="email" value="" />
-                  </div>
-                </div>
-                
-                <div class="mb-3">
-                  <textarea class="form-control" id="content" rows="3" placeholder="说点什么..." required></textarea>
-                  <div class="mt-2" style="font-size: 13px;">
-                    <span class="text-muted" id="commentMsg"></span>
-                    <a href="javascript:;" id="cancelReply" class="text-danger ms-1" style="display: none;" onclick="cancelReply()">[取消回复]</a>
-                  </div>
-                </div>
-                
-                <div class="form-submit d-flex align-items-center">
-                  <button type="submit" id="submit" class="btn btn-primary ms-auto">提交评论</button>
-                </div>
-              </div>
-            </form>
-          </div>
-          <!-- 评论列表 -->
-          <div class="comment-list" id="commentsList">
-          </div>
-        </section>
+        <div id="twikoo"></div>
       </div>
     </div>
   </main>
@@ -675,148 +636,6 @@
     headings.forEach(heading => observer.observe(heading));
   });
 </script>
-<!-- 加载评论 -->
-<script>
-  async function loadComments(articleId) {
-    let res = await fetch(`/api/comments/get/${articleId}`);
-    let data = await res.json();
-    
-    let html = '';
-    // 1. 判断是否有评论
-    if (data.comments.length === 0) {
-      // 没有评论，显示空状态模块
-      html = `
-        <div class="comment-empty-state">
-          <p class="empty-desc">还没有评论，来写首评</p>
-        </div>
-      `;
-    } else {
-      // 有评论，正常渲染
-      data.comments.forEach(comment => {
-        html += renderComment(comment, data.replies[comment.id] || []);
-      });
-    }
-    
-    // 2. 注入到页面
-    document.getElementById('commentsList').innerHTML = html;
-    
-    // 3. 更新评论数量
-    let commentCounts = document.querySelectorAll('.comments-count');
-    commentCounts.forEach(el => {
-        el.textContent = data.comments.length;
-    });
-  }
-
-  // 渲染单条评论
-  function renderComment(comment, replies) {
-    return `
-      <ul class="comment-list-body">
-        <li id="comment-${comment.id}" class="comment">
-          <article id="div-comment-${comment.id}" class="comment-body">
-            <div class="comment-avatar flex-avatar disabled">
-              <img class="avatar" src="https://api.dicebear.com/10.x/voxel-art/svg?seed=${comment.author}" alt="${comment.author}" loading="lazy">
-            </div>
-            <div class="comment-content">
-              <div class="comment-chat">
-                <div class="comment-info d-flex justify-content-between align-items-center">
-                  <div class="comment-left d-flex">
-                    <span class="comment-author">${comment.author}</span>
-                    <span class="comment-date">${comment.date}</span>
-                  </div>
-                  <a href="javascript:;" onclick="replyTo('${comment.id}', '${comment.author}')" class="comment-reply">回复</a>
-                </div>
-                <div class="comment-text">
-                  <p>${comment.content.replace(/\n/g, '<br>')}</p>
-                </div>
-              </div>
-            </div>
-          </article>
-
-          <!-- 子评论 -->
-          ${replies.length ? `
-          <ul class="children">
-            ${replies.map(r => renderComment(r, [])).join('')}
-          </ul>
-          ` : ''}
-        </li>
-      </ul>
-    `;
-  }
-
-  // 回复
-  function replyTo(parentId, author) {
-    document.getElementById('parentId').value = parentId;
-    document.getElementById('content').focus();
-    document.getElementById('commentMsg').innerHTML = `正在回复 <strong>${author}</strong> 的评论`;
-    document.getElementById('cancelReply').style.display = 'inline'; // 显示取消按钮
-  }
-
-  // 取消回复
-  function cancelReply() {
-    document.getElementById('parentId').value = '0';
-    document.getElementById('commentMsg').innerHTML = '';
-    document.getElementById('cancelReply').style.display = 'none';
-    document.getElementById('content').focus();
-  }
-
-  // 提交评论
-  async function submitComment(e) {
-    e.preventDefault();
-    
-    let articleId = window.location.pathname.split('/')[2]; // 获取文章ID
-    let btn = e.target.querySelector('button[type="submit"]');
-    let msgEl = document.getElementById('commentMsg');
-    
-    btn.disabled = true;
-    msgEl.innerHTML = '提交中...';
-    
-    try {
-      let res = await fetch(`/api/comments/post/${articleId}`, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          author: document.getElementById('author').value,
-          email: document.getElementById('email').value,
-          content: document.getElementById('content').value,
-          parentId: document.getElementById('parentId').value
-        })
-      });
-      
-      let data = await res.json();
-      
-      if (data.success) {
-        msgEl.innerHTML = data.message;
-        if (!data.needReview) {
-          // 不需要审核，刷新评论
-          loadComments(articleId);
-          e.target.reset();
-          document.getElementById('parentId').value = '0';
-          document.getElementById('cancelReply').style.display = 'none';
-        } else {
-          // 需要审核，清空表单但提示等待
-          document.getElementById('content').value = '';
-          document.getElementById('parentId').value = '0';
-          document.getElementById('cancelReply').style.display = 'none';
-        }
-      } else {
-        msgEl.innerHTML = data.message;
-      }
-    } catch (err) {
-      msgEl.innerHTML = '提交失败，请重试';
-    } finally {
-      btn.disabled = false;
-    }
-  }
-
-  // 页面加载时加载评论
-  document.addEventListener('DOMContentLoaded', function() {
-    let articleId = window.location.pathname.split('/')[2];
-    if (articleId) {
-      loadComments(articleId);
-    }
-  });
-</script>
-
 <!-- 初始值 + Vercount 显示脚本 -->
 <script>
 document.addEventListener("DOMContentLoaded", function() {
@@ -839,6 +658,13 @@ document.addEventListener("DOMContentLoaded", function() {
   observer.observe(targetElement, { childList: true });
 });
 </script>
-
+<script>
+twikoo.init({
+  // 把这里原来的 Netlify 地址，改成你的博客域名 + /api/twikoo
+  envId: 'https://blog.aaqq.de5.net/api/twikoo', 
+  el: '#twikoo',
+  path: window.location.pathname
+});
+</script>
 </body>
 </html>
