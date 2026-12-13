@@ -660,14 +660,50 @@ document.addEventListener("DOMContentLoaded", function() {
 </script>
 
 <script src="https://cdn.jsdelivr.net/npm/twikoo@2.0.20/dist/twikoo.all.min.js"></script>
+
 <script>
-twikoo.init({
-  // 把这里原来的 Netlify 地址，改成你的博客域名 + /api/twikoo
-  envId: 'https://blog.aaqq.de5.net/api/twikoo', 
-  el: '#twikoo',
-  path: window.location.pathname
+document.addEventListener('DOMContentLoaded', function() {
+    // 1. 正常初始化 Twikoo
+    twikoo.init({
+      envId: 'https://blog.aaqq.de5.net/api/twikoo', 
+      el: '#twikoo',
+      path: window.location.pathname
+    });
+
+    // 2. 找到页头我们要放文字的容器（别忘了在页头 HTML 里加 <span id="header-comment-sync"></span>）
+    const headerSyncEl = document.getElementById('header-comment-sync');
+
+    // 3. 尝试把红框里的文字，翻译后搬到页头
+    let tryCount = 0;
+    const syncTitle = setInterval(() => {
+        tryCount++;
+        const twikooTitle = document.querySelector('.tk-comments-title');
+        
+        // 如果抓到了 Twikoo 的标题
+        if (twikooTitle) {
+            let text = twikooTitle.innerText.trim();
+            
+            // 核心逻辑：如果是“没有评论”，就强制改成“0 条评论”
+            if (text.includes('没有评论')) {
+                text = "0 条评论";
+            }
+            
+            // 把文字搬到页头
+            headerSyncEl.innerText = text;
+            clearInterval(syncTitle); // 抓到了就停止
+        }
+
+        // 最多等 3 秒，如果没抓到，就给个默认值兜底
+        if (tryCount >= 6) {
+            if (!headerSyncEl.innerText) {
+                headerSyncEl.innerText = "0 条评论";
+            }
+            clearInterval(syncTitle);
+        }
+    }, 500);
 });
 </script>
+
 <style type="text/css">
 .tk-icon:has(svg path[d^="M416 208c0"]) { display: none !important; }
 .tk-footer { display: none !important; }
