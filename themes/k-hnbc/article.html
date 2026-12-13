@@ -660,47 +660,47 @@ document.addEventListener("DOMContentLoaded", function() {
 </script>
 
 <script src="https://cdn.jsdelivr.net/npm/twikoo@2.0.20/dist/twikoo.all.min.js"></script>
-
 <script>
 document.addEventListener('DOMContentLoaded', function() {
-    const headerSyncEl = document.getElementById('header-comment-sync');
+  const headerSyncEl = document.getElementById('header-comment-sync');
+  twikoo.init({
+    envId: 'https://blog.aaqq.de5.net/api/twikoo', 
+    el: '#twikoo',
+    path: window.location.pathname,
     
-    // 初始化 Twikoo
-    twikoo.init({
-      envId: 'https://blog.aaqq.de5.net/api/twikoo', 
-      el: '#twikoo',
-      path: window.location.pathname,
-      
-      // 👇 核心大招：利用 Twikoo 自己的加载完成回调
-      onCommentLoaded: function() {
-          // 当 Twikoo 渲染完评论区后，立刻去找那个标题
-          setTimeout(function() {
-              const twikooTitle = document.querySelector('.tk-comments-title');
-              if (twikooTitle && headerSyncEl) {
-                  let text = twikooTitle.innerText.trim();
-                  if (text.includes('没有评论')) {
-                      headerSyncEl.innerText = "0 条评论";
-                  } else {
-                      headerSyncEl.innerText = text;
-                  }
-              }
-          }, 100); // 延迟 100 毫秒，确保 DOM 完全塞进页面里了
-      }
-    });
-
-    // 👇 兜底策略：万一 Twikoo 加载失败了（比如断网），3 秒后没抓到，默认给个 0
-    setTimeout(function() {
-        if (headerSyncEl && !headerSyncEl.innerText) {
-            headerSyncEl.innerText = "0 条评论";
+    onCommentLoaded: function() {
+      setTimeout(function() {
+        const twikooCountSpan = document.querySelector('.tk-comments-count');
+        
+        if (twikooCountSpan && headerSyncEl) {
+          let text = twikooCountSpan.innerText.trim();
+          
+          if (!text || text.includes('没有评论')) {
+            headerSyncEl.innerText = "0条评论";
+          } else {
+            headerSyncEl.innerText = text.replace(/\s+/g, '');
+          }
+          headerSyncEl.style.display = 'inline'; 
         }
-    }, 3000);
+      }, 100);
+    }
+  });
+
+  setTimeout(function() {
+      if (headerSyncEl && !headerSyncEl.innerText) {
+          headerSyncEl.innerText = "0条评论";
+          headerSyncEl.style.display = 'inline'; 
+      }
+  }, 3000);
 });
 </script>
-
 <style type="text/css">
+#header-comment-sync { display: none; }
 .tk-icon:has(svg path[d^="M416 208c0"]) { display: none !important; }
+.tk-icon:has(svg path[d^="M65.9 228.5"]) { display: none !important; }
 .tk-footer { display: none !important; }
 .twikoo .tk-submit-action-icon.__markdown { display: none !important; }
+.twikoo .tk-comments-sort { margin-right: 0px !important; }
 </style>
 </body>
 </html>
