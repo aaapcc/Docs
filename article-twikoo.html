@@ -718,13 +718,15 @@
 <script src="https://cdn.jsdelivr.net/npm/twikoo@2.0.20/dist/twikoo.all.min.js"></script>
 <script>
 document.addEventListener('DOMContentLoaded', function () {
-  var baseViews = 588; // 本地测试固定值，上线换回 {{ &articleSingle.baseViews }} || 0
+  var baseViews = 588; // 上线换成 {{ &articleSingle.baseViews }} || 0
   var visitorEl = document.getElementById('twikoo_visitors');
 
   function applyOffset() {
     if (!visitorEl || visitorEl.dataset.offsetApplied) return;
-    var real = parseInt(visitorEl.innerText.trim(), 10);
-    if (!isNaN(real)) {
+    var text = visitorEl.innerText.trim();
+    var real = parseInt(text, 10);
+    // 只有拿到一个“看起来像真实值”的数字才处理
+    if (!isNaN(real) && real !== 0) {
       visitorEl.innerText = real + baseViews;
       visitorEl.dataset.offsetApplied = 'true';
       visitorEl.style.visibility = 'visible';
@@ -737,20 +739,24 @@ document.addEventListener('DOMContentLoaded', function () {
     path: window.location.pathname,
     visitor: true,
     onCommentLoaded: function () {
-      setTimeout(applyOffset, 200);
+      setTimeout(applyOffset, 500);
     }
   });
 
-  var observer = new MutationObserver(applyOffset);
+  var observer = new MutationObserver(function () {
+    // 加一点延迟，避开 Twikoo 写入 0 的瞬间
+    setTimeout(applyOffset, 100);
+  });
   observer.observe(visitorEl, { childList: true, characterData: true, subtree: true });
 
+  // 兜底：5 秒后如果还没处理，且里面还是 0，就显示初始值
   setTimeout(function () {
     if (visitorEl && !visitorEl.dataset.offsetApplied) {
       visitorEl.innerText = baseViews;
       visitorEl.dataset.offsetApplied = 'true';
       visitorEl.style.visibility = 'visible';
     }
-  }, 3000);
+  }, 5000);
 });
 </script>
 <style type="text/css">
