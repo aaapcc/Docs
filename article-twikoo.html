@@ -718,14 +718,13 @@
 <script src="https://cdn.jsdelivr.net/npm/twikoo@2.0.20/dist/twikoo.all.min.js"></script>
 <script>
 document.addEventListener('DOMContentLoaded', function () {
-  // var baseViews = {{ &articleSingle.baseViews }} || 0;
-  var baseViews = 588;
+  var baseViews = 588; // 本地测试固定值，上线换回 {{ &articleSingle.baseViews }} || 0
   var visitorEl = document.getElementById('twikoo_visitors');
 
   function applyOffset() {
     if (!visitorEl || visitorEl.dataset.offsetApplied) return;
     var real = parseInt(visitorEl.innerText.trim(), 10);
-    if (!isNaN(real) && real > 0) {
+    if (!isNaN(real)) {
       visitorEl.innerText = real + baseViews;
       visitorEl.dataset.offsetApplied = 'true';
       visitorEl.style.visibility = 'visible';
@@ -742,11 +741,9 @@ document.addEventListener('DOMContentLoaded', function () {
     }
   });
 
-  // 监听数字变化，一出现就立刻加
   var observer = new MutationObserver(applyOffset);
   observer.observe(visitorEl, { childList: true, characterData: true, subtree: true });
 
-  // 兜底：3 秒后还没拿到真实数字，就显示初始值
   setTimeout(function () {
     if (visitorEl && !visitorEl.dataset.offsetApplied) {
       visitorEl.innerText = baseViews;
