@@ -14,7 +14,6 @@
   <link rel="stylesheet" href="assests/css/style.css?v=20261120-2">
   <script src="https://gh.lib.aaqq.site/highlight.js/11.9.0/highlight.min.js" defer></script>
   <script src="assests/js/all.js?v=20261120-2" defer></script>
-  <script async src="https://events.vercount.one/js"></script>
 </head>
 <body>
   <header class="site-header">
@@ -91,11 +90,7 @@
           <h1>用 Cloudflare 免费轻松部署个人密码库（NodeWarden）</h1>
           <div class="article-meta">
             <span>2026年03月18日</span>
-            <!-- <span>149次阅读</span> -->
-            <span id="busuanzi_container_page_pv" style="display:none;"><span id="busuanzi_value_page_pv"></span>次阅读</span>
-            <!-- <span>12条评论</span> -->
-            <span id="header-comment-sync">0 条评论</span>
-            <span><span id="twikoo_visitors">0</span>次阅读</span>
+            <span><span id="twikoo_visitors" style="visibility:hidden;">0</span>次阅读</span>
             <span><span id="twikoo-comment-count">0</span>条评论</span>
           </div>
         </header>
@@ -725,6 +720,17 @@
 document.addEventListener('DOMContentLoaded', function () {
   // var baseViews = {{ &articleSingle.baseViews }} || 0;
   var baseViews = 588;
+  var visitorEl = document.getElementById('twikoo_visitors');
+
+  function applyOffset() {
+    if (!visitorEl || visitorEl.dataset.offsetApplied) return;
+    var real = parseInt(visitorEl.innerText.trim(), 10);
+    if (!isNaN(real) && real > 0) {
+      visitorEl.innerText = real + baseViews;
+      visitorEl.dataset.offsetApplied = 'true';
+      visitorEl.style.visibility = 'visible';
+    }
+  }
 
   twikoo.init({
     envId: 'https://twikoo00.netlify.app/.netlify/functions/twikoo',
@@ -732,29 +738,25 @@ document.addEventListener('DOMContentLoaded', function () {
     path: window.location.pathname,
     visitor: true,
     onCommentLoaded: function () {
-      setTimeout(function () {
-        var el = document.getElementById('twikoo_visitors');
-        if (el && !el.dataset.offsetApplied) {
-          var real = parseInt(el.innerText.trim(), 10) || 0;
-          el.innerText = real + baseViews;
-          el.dataset.offsetApplied = 'true';
-        }
-      }, 200);
+      setTimeout(applyOffset, 200);
     }
   });
 
-  // 兜底：如果 3 秒后还没拿到真实数字，就只显示初始值
+  // 监听数字变化，一出现就立刻加
+  var observer = new MutationObserver(applyOffset);
+  observer.observe(visitorEl, { childList: true, characterData: true, subtree: true });
+
+  // 兜底：3 秒后还没拿到真实数字，就显示初始值
   setTimeout(function () {
-    var el = document.getElementById('twikoo_visitors');
-    if (el && !el.dataset.offsetApplied && !el.innerText.trim()) {
-      el.innerText = baseViews;
-      el.dataset.offsetApplied = 'true';
+    if (visitorEl && !visitorEl.dataset.offsetApplied) {
+      visitorEl.innerText = baseViews;
+      visitorEl.dataset.offsetApplied = 'true';
+      visitorEl.style.visibility = 'visible';
     }
   }, 3000);
 });
 </script>
 <style type="text/css">
-#header-comment-sync { display: none; }
 .tk-icon:has(svg path[d^="M416 208c0"]) { display: none !important; }
 .tk-icon:has(svg path[d^="M65.9 228.5"]) { display: none !important; }
 .tk-footer { display: none !important; }
