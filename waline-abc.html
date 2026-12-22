@@ -1,0 +1,373 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+  <meta name="darkreader-lock" content="true">
+  <meta name="description" content="">
+  <meta property="og:image" content="">
+  <title>Waline-ABC</title>
+  <link rel="stylesheet" href="https://gh.lib.aaqq.site/bootstrap/5.1.3/css/bootstrap.min.css" />
+  <link rel="stylesheet" href="https://at.alicdn.com/t/c/font_5246718_66v2gs060gq.css">
+  <link rel="stylesheet" href="https://gh.lib.aaqq.site/highlight.js/11.9.0/styles/atom-one.css">
+  <link rel="stylesheet" href="https://gh.lib.aaqq.site/photoswipe/5.4.4/photoswipe.min.css" />
+  <link rel="stylesheet" href="assests/css/style.css?v=20261120-2">
+  <script src="https://gh.lib.aaqq.site/highlight.js/11.9.0/highlight.min.js" defer></script>
+  <script src="assests/js/all.js?v=20261120-2" defer></script>
+  <script async src="https://events.vercount.one/js"></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-container">
+      <!-- 左侧：Logo + 导航 -->
+      <div class="header-left">
+        <a href="index.html" class="header-logo">
+          <!-- 建议给个默认高度，防止图片加载前乱跳 -->
+          <img src="https://gh.static.aaqq.site/cfblog/themes/PandaPRO-2.4.2/img/hnbc-mmlogo.png" alt="海纳百川" style="height: 32px; width: auto;">
+        </a>
+        <nav class="header-nav" id="headerNav">
+          <!-- 使用 ul 包裹 -->
+          <ul class="nav-main" id="navMain">
+            <li><a href="index.html">首页</a></li>
+            <li><a href="list.html">技术类</a></li>
+            <!-- 带有二级菜单的标准结构 -->
+            <li>
+              <a href="list.html">MySQL</a>
+              <ul class="sub-menu">
+                <li><a href="list.html">MySQL-SUB1</a></li>
+                <li><a href="list.html">MySQL-SUB2</a></li>
+              </ul>
+            </li>
+            <!-- 其他普通菜单 -->
+            <li><a href="list.html">Excel</a></li>
+            <li><a href="list.html">DEDE</a></li>
+            <li><a href="list.html">Linux</a></li>
+            <li><a href="list.html">MacCMS</a></li>
+            <li><a href="list.html">文献类</a></li>
+            <li><a href="list.html">MENU9</a></li>
+            <!-- 带有二级菜单的标准结构 -->
+            <li>
+              <a href="list.html">MENU10</a>
+              <ul class="sub-menu">
+                <li class="active"><a href="#">MENU10-SUB1</a></li>
+                <li><a href="list.html">MENU10-SUB2</a></li>
+              </ul>
+            </li>
+            <li><a href="list.html">MENU11</a></li>
+            <li><a href="list.html">MENU12</a></li>
+            <li><a href="list.html">MENU13</a></li>
+          </ul>
+          <!-- 折叠下拉框 (保持原样) -->
+          <div class="nav-more" id="navMore">
+            <button class="nav-more-btn">
+              <i class="iconfont icon-updown-min"></i>
+            </button>
+            <div class="nav-more-dropdown" id="navMoreDropdown"></div>
+          </div>
+        </nav>
+
+      </div>
+
+      <!-- 右侧：操作按钮 -->
+      <div class="header-actions">
+        <button class="action-btn" id="openSearchBtn" aria-label="搜索">
+          <i class="iconfont icon-search"></i>
+        </button>
+        <button class="action-btn menu-btn" id="openMenuBtn" aria-label="菜单">
+          <i class="iconfont icon-mulu2"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+  <main>
+    <article class="layout article">
+        <header class="article-header">
+          <!-- 面包屑导航 -->
+          <nav class="breadcrumb-nav" aria-label="面包屑导航">
+            <a href="index.html">首页</a>
+            <a href="index.html">技术类</a>
+            <span>个人密码库</span>
+          </nav>
+          <h1>Waline-ABC</h1>
+          <div class="article-meta">
+            <span>2026年12月18日</span>
+            <!-- <span>149次阅读</span> -->
+            <span id="busuanzi_container_page_pv"><span id="busuanzi_value_page_pv"></span>次阅读</span>
+            <!-- <span><span class="waline-pageview-count"></span>次阅读</span>
+            <span><span class="waline-comment-count"></span>条评论</span> -->
+          </div>
+        </header>
+
+        <div class="mian-body">
+          <div class="article-content">
+            <!-- 开始前准备卡片 -->
+            <section class="article-section">
+              <div class="article-before-start-card">
+                <h3>开始前要准备什么</h3>
+                <ul>
+                  <li>准备好 <a href="https://github.com" rel="noopener noreferrer">GitHub</a>、<a href="https://app.netlify.com/" rel="noopener noreferrer">Netlify</a>、<a href="https://vercel.com/" rel="noopener noreferrer">Vercel</a>、<a href="https://www.mongodb.com/" rel="noopener noreferrer">MongoDB Atlas</a> 账号。</li>
+                </ul>
+              </div>
+            </section>
+
+          </div>
+        </div>
+
+        <div class="article-ending">─── • / THE END / • ───</div>
+
+        <!-- 文章反应 -->
+        <div id="reaction-slot"></div>
+
+    </article>
+  
+    <!-- 评论区 -->
+    <div class="comments" id="comments">
+      <div class="comments-body">
+        <div id="waline"></div>
+      </div>
+    </div>
+  </main>
+
+  <!-- 页面底部 -->
+  <footer class="site-footer">
+      <div class="container">
+        <div class="footer-logo">
+          <a href="#"><img src="https://gh.static.aaqq.site/cfblog/themes/PandaPRO-2.4.2/img/hnbc-mmlogo.png" alt=""></a>
+        </div>
+        <div class="footer-copyright text-center d-md-block">
+          © <span class="dqnianfen"><script>window.onload=function(){var currentYear=new Date().getFullYear();var yearElement=document.querySelector('.dqnianfen');if(yearElement){yearElement.textContent=currentYear}};</script></span> 海纳百川. All Rights Reserved
+        </div>
+    </div>
+  </footer>
+
+<!-- 初始值 + Vercount 显示脚本 -->
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+  var initialOffset = 588; // 本地测试固定值；上线改回 {{ &articleSingle.baseViews }} || 0
+  var targetElement = document.getElementById('busuanzi_value_page_pv');
+  if (!targetElement) return;
+ 
+  var observer = new MutationObserver(function(mutationsList) {
+      for (var mutation of mutationsList) {
+          if (mutation.type === 'childList') {
+              observer.disconnect();
+              var realValue = parseInt(mutation.target.innerHTML) || 0;
+              mutation.target.innerHTML = realValue + initialOffset;
+              break;
+          }
+      }
+  });
+ 
+  observer.observe(targetElement, { childList: true });
+});
+</script>
+
+
+<!-- 引入 Waline 样式 -->
+<link rel="stylesheet" href="https://unpkg.com/@waline/client@v3/dist/waline.css" />
+
+<!-- 初始化 Waline -->
+<script type="module">
+  import { init } from 'https://unpkg.com/@waline/client@v3/dist/waline.js';
+  init({
+    el: '#waline',
+    serverURL: 'https://blog-waline.722999.xyz',
+    login: 'disable',
+    pageview: true,
+    comment: true,
+    imageUploader: false, 
+    noRss: true,
+    noCopyright: true,
+    reaction: true,
+    avatar: 'identicon',
+  });
+</script>
+
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+  var defaultAvatarSvg = 'data:image/svg+xml;utf8,' + encodeURIComponent(
+    '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96">' +
+    '<circle cx="48" cy="48" r="48" fill="#c9ced6"/>' +
+    '<circle cx="48" cy="36" r="14" fill="#fff"/>' +
+    '<path d="M24 78c4-14 15-22 24-22s20 8 24 22c-6 5-14 8-24 8s-18-3-24-8z" fill="#fff"/>' +
+    '</svg>'
+  );
+
+  function getAvatarSrc(email) {
+    return email
+      ? 'https://api.dicebear.com/10.x/voxel-art/svg?seed=' + encodeURIComponent(email)
+      : defaultAvatarSvg;
+  }
+
+  function syncAvatarWithMail() {
+    var mailInput = document.getElementById('wl-mail');
+    var img = document.querySelector('.waline-input-avatar img');
+    if (!mailInput || !img) return;
+
+    var email = mailInput.value.trim();
+    img.src = getAvatarSrc(email);
+  }
+
+  function ensureAvatar() {
+    var panel = document.querySelector('#waline .wl-panel');
+    if (!panel) return;
+
+    var wrapper = panel.parentNode;
+    if (!wrapper) return;
+
+    var existing = wrapper.querySelector(':scope > .waline-input-avatar');
+    if (existing && existing.nextElementSibling === panel) {
+      syncAvatarWithMail();
+      return;
+    }
+
+    document.querySelectorAll('.waline-input-avatar').forEach(function (el) {
+      el.remove();
+    });
+
+    var mailInput = document.getElementById('wl-mail');
+    var email = mailInput ? mailInput.value.trim() : '';
+
+    var avatar = document.createElement('div');
+    avatar.className = 'waline-input-avatar';
+    avatar.innerHTML = '<img src="' + getAvatarSrc(email) + '" alt="头像">';
+
+    wrapper.style.display = 'flex';
+    wrapper.style.alignItems = 'flex-start';
+    wrapper.style.gap = '12px';
+
+    wrapper.insertBefore(avatar, panel);
+
+    // 刷新后 Waline 可能晚一点才把邮箱填进去，这里补一次同步
+    setTimeout(syncAvatarWithMail, 500);
+    setTimeout(syncAvatarWithMail, 1200);
+  }
+
+  var initTimer = setInterval(function () {
+    if (document.querySelector('#waline .wl-panel')) {
+      ensureAvatar();
+      clearInterval(initTimer);
+    }
+  }, 300);
+
+  var observer = new MutationObserver(function () {
+    ensureAvatar();
+  });
+
+  var observeTimer = setInterval(function () {
+    var waline = document.getElementById('waline');
+    if (waline) {
+      observer.observe(waline, { childList: true, subtree: true });
+      clearInterval(observeTimer);
+    }
+  }, 300);
+
+  document.addEventListener('focusout', function (e) {
+    if (e.target && e.target.id === 'wl-mail') {
+      syncAvatarWithMail();
+    }
+  });
+});
+</script>
+
+<style>
+:root {
+  /* 字体大小 */
+  --waline-font-size: 16px;
+
+  /* 常规颜色 */
+  --waline-white: #fff;
+  --waline-light-grey: #999;
+  --waline-dark-grey: #666;
+
+  /* 主题色 */
+  --waline-theme-color: #21556a;
+  --waline-active-color: #216f8f;
+
+  /* 布局颜色 */
+  --waline-color: #444;
+  --waline-bg-color: #fff;
+  --waline-bg-color-light: #f8f8f8;
+  --waline-bg-color-hover: #f0f0f0;
+  --waline-border-color: #ddd;
+  --waline-disable-bg-color: #f8f8f8;
+  --waline-disable-color: #bbb;
+  --waline-code-bg-color: #282c34;
+
+  /* 特殊颜色 */
+  --waline-bq-color: #f0f0f0;
+
+  /* 头像 */
+  --waline-avatar-size: 3.25rem;
+  --waline-m-avatar-size: calc(var(--waline-avatar-size) * 9 / 13);
+
+  /* 徽章 */
+  --waline-badge-color: #3498db;
+  --waline-badge-font-size: 0.775em;
+
+  /* 信息 */
+  --waline-info-bg-color: #f8f8f8;
+  --waline-info-color: #999;
+  --waline-info-font-size: 0.625em;
+
+  /* 渲染选择 */
+  --waline-border: 1px solid var(--waline-border-color);
+  --waline-avatar-radius: 50%;
+  --waline-box-shadow: none;
+}
+
+
+
+/* 根据用户设置 ↓ */
+darkmode-selector {
+  /* 常规颜色 */
+  --waline-white: #000;
+  --waline-light-grey: #666;
+  --waline-dark-grey: #999;
+
+  /* 布局颜色 */
+  --waline-color: #888;
+  --waline-bg-color: #1e1e1e;
+  --waline-bg-color-light: #272727;
+  --waline-border-color: #333;
+  --waline-disable-bg-color: #444;
+  --waline-disable-color: #272727;
+
+  /* 特殊颜色 */
+  --waline-bq-color: #272727;
+
+  /* 其他颜色 */
+  --waline-info-bg-color: #272727;
+  --waline-info-color: #666;
+}
+
+/* 隐藏网址输入框 */
+.wl-header .wl-header-item:nth-child(3) { display: none !important; }
+/* 隐藏 Markdown Guide 按钮 */
+.wl-action[title="Markdown Guide"] { display: none !important; }
+/* 隐藏 Waline 评论框的预览按钮 */
+.wl-action[title="预览"] { display: none !important; }
+
+.waline-input-avatar {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  overflow: hidden;
+  flex-shrink: 0;
+  margin-top: 4px;
+}
+
+.waline-input-avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.wl-card-item .wl-reply-wrapper .wl-comment .waline-input-avatar { display: none !important; }
+
+
+
+</style>
+
+</body>
+</html>
