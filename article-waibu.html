@@ -540,7 +540,6 @@ document.addEventListener('DOMContentLoaded', function () {
         </div>
 
         <div class="article-ending">─── • / THE END / • ───</div>
-
         <!-- 文章反应 -->
         <div id="reaction-slot"></div>
 
@@ -1149,55 +1148,58 @@ document.addEventListener("DOMContentLoaded", function() {
 
   });
 </script>
+
+<!-- 阅读量处理 -->
 <script>
-document.addEventListener('DOMContentLoaded', function () {
-  var baseViews = {{ &articleSingle.baseViews }} || 0;
+  document.addEventListener('DOMContentLoaded', function () {
+    var baseViews = {{ &articleSingle.baseViews }} || 0;
 
-  function applyOffset() {
-    document.querySelectorAll('.waline-pageview-count').forEach(function (el) {
-      if (el.dataset.offsetApplied) return;
-      var real = parseInt(el.innerText.trim(), 10);
-      if (!isNaN(real)) {
-        el.innerText = real + baseViews;
-        el.dataset.offsetApplied = 'true';
-        el.style.visibility = 'visible';
-      }
+    function applyOffset() {
+      document.querySelectorAll('.waline-pageview-count').forEach(function (el) {
+        if (el.dataset.offsetApplied) return;
+        var real = parseInt(el.innerText.trim(), 10);
+        if (!isNaN(real)) {
+          el.innerText = real + baseViews;
+          el.dataset.offsetApplied = 'true';
+          el.style.visibility = 'visible';
+        }
+      });
+    }
+
+    var observer = new MutationObserver(applyOffset);
+    observer.observe(document.body, {
+      childList: true,
+      subtree: true,
+      characterData: true,
     });
-  }
 
-  var observer = new MutationObserver(applyOffset);
-  observer.observe(document.body, {
-    childList: true,
-    subtree: true,
-    characterData: true,
+    // 兜底：5 秒后还没拿到真实数字，就只显示 688
+    setTimeout(function () {
+      document.querySelectorAll('.waline-pageview-count').forEach(function (el) {
+        if (!el.dataset.offsetApplied) {
+          el.innerText = baseViews;
+          el.dataset.offsetApplied = 'true';
+          el.style.visibility = 'visible';
+        }
+      });
+    }, 5000);
   });
-
-  // 兜底：5 秒后还没拿到真实数字，就只显示 688
-  setTimeout(function () {
-    document.querySelectorAll('.waline-pageview-count').forEach(function (el) {
-      if (!el.dataset.offsetApplied) {
-        el.innerText = baseViews;
-        el.dataset.offsetApplied = 'true';
-        el.style.visibility = 'visible';
-      }
-    });
-  }, 5000);
-});
 </script>
 
+<!-- 文章反应位置处理 -->
 <script>
-document.addEventListener('DOMContentLoaded', function () {
-  var slot = document.getElementById('reaction-slot');
-  if (!slot) return;
+  document.addEventListener('DOMContentLoaded', function () {
+    var slot = document.getElementById('reaction-slot');
+    if (!slot) return;
 
-  var timer = setInterval(function () {
-    var reaction = document.querySelector('.wl-reaction');
-    if (reaction && !slot.contains(reaction)) {
-      slot.appendChild(reaction);
-      clearInterval(timer);
-    }
-  }, 300);
-});
+    var timer = setInterval(function () {
+      var reaction = document.querySelector('.wl-reaction');
+      if (reaction && !slot.contains(reaction)) {
+        slot.appendChild(reaction);
+        clearInterval(timer);
+      }
+    }, 300);
+  });
 </script>
 
 <style>
@@ -1211,8 +1213,8 @@ document.addEventListener('DOMContentLoaded', function () {
   --waline-dark-grey: #666;
 
   /* 主题色 */
-  --waline-theme-color: #27ae60;
-  --waline-active-color: #2ecc71;
+  --waline-theme-color: #21556a;
+  --waline-active-color: #216f8f;
 
   /* 布局颜色 */
   --waline-color: #444;
